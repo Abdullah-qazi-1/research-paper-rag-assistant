@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <h1>Research Assistant</h1>
+        <p>Read, question, and compare papers in one place</p>
+      </div>
+    </div>
+    <div class="header-status" id="header-status" aria-live="polite"></div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- LIBRARY -->
+    <aside class="library" aria-label="Paper library">
+      <div class="library-head">
+        <h2>Library</h2>
+        <label class="upload-button" for="file-input">
+          Add papers
+          <input type="file" id="file-input" accept="application/pdf" multiple hidden>
+        </label>
+      </div>
+
+      <div id="upload-status" class="upload-status" hidden>
+        <div class="status-bar"><div class="status-bar-fill"></div></div>
+        <p id="upload-status-text">Preparing upload…</p>
+      </div>
+
+      <div id="library-list" class="library-list">
+        <p class="library-empty">No papers yet. Add a PDF to begin.</p>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="workspace">
+
+      <nav class="tabs" role="tablist" aria-label="Task selection">
+        <button class="tab active" data-task="ask" role="tab" aria-selected="true">Ask</button>
+        <button class="tab" data-task="summarize" role="tab" aria-selected="false">Summarize</button>
+        <button class="tab" data-task="compare" role="tab" aria-selected="false">Compare</button>
+        <button class="tab" data-task="gaps" role="tab" aria-selected="false">Research Gaps</button>
+        <button class="tab" data-task="methodology" role="tab" aria-selected="false">Methodology</button>
+        <button class="tab" data-task="limitations" role="tab" aria-selected="false">Limitations</button>
+        <button class="tab" data-task="future_work" role="tab" aria-selected="false">Future Work</button>
+        <button class="tab" data-task="literature_review" role="tab" aria-selected="false">Literature Review</button>
+      </nav>
+
+      <section class="task-panel">
+
+        <!-- ASK -->
+        <div class="task-view active" data-view="ask">
+          <p class="task-hint">Ask a direct question. Select papers in the library to narrow the search, or leave all unselected to search everything.</p>
+          <label class="field-label" for="ask-question">Question</label>
+          <textarea id="ask-question" class="text-input" rows="3" placeholder="e.g. What annotation agreement was achieved?"></textarea>
+        </div>
+
+        <!-- SUMMARIZE -->
+        <div class="task-view" data-view="summarize">
+          <p class="task-hint">Choose one paper to summarize.</p>
+          <label class="field-label" for="summarize-paper">Paper</label>
+          <select id="summarize-paper" class="select-input">
+            <option value="">Select a paper…</option>
+          </select>
+        </div>
+
+        <!-- COMPARE -->
+        <div class="task-view" data-view="compare">
+          <p class="task-hint">Choose two different papers to compare.</p>
+          <div class="compare-grid">
+            <div>
+              <label class="field-label" for="compare-a">Paper A</label>
+              <select id="compare-a" class="select-input">
+                <option value="">Select a paper…</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="compare-b">Paper B</label>
+              <select id="compare-b" class="select-input">
+                <option value="">Select a paper…</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- GENERIC MULTI-PAPER TASKS -->
+        <div class="task-view" data-view="gaps">
+          <p class="task-hint">Identifies research gaps across the selected papers in the library. Leave all unselected to use every paper.</p>
+        </div>
+        <div class="task-view" data-view="methodology">
+          <p class="task-hint">Explains the methodology of the selected papers. Leave all unselected to use every paper.</p>
+        </div>
+        <div class="task-view" data-view="limitations">
+          <p class="task-hint">Lists limitations found in the selected papers. Leave all unselected to use every paper.</p>
+        </div>
+        <div class="task-view" data-view="future_work">
+          <p class="task-hint">Suggests future work based on the selected papers. Leave all unselected to use every paper.</p>
+        </div>
+        <div class="task-view" data-view="literature_review">
+          <p class="task-hint">Synthesizes a literature review across the selected papers. Leave all unselected to use every paper.</p>
+        </div>
+
+        <button id="run-button" class="run-button">Run</button>
+
+        <div id="task-status" class="task-status" hidden>
+          <div class="status-bar"><div class="status-bar-fill"></div></div>
+          <p id="task-status-text">Working…</p>
+        </div>
+
+      </section>
+
+      <section id="result-section" class="result-section" hidden>
+        <div class="result-head">
+          <h2 id="result-title">Result</h2>
+          <button id="export-button" class="export-button">Export to PDF</button>
+        </div>
+        <div class="result-card">
+          <p id="result-text"></p>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

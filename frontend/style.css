@@ -1,0 +1,483 @@
+/* ============================================================
+   Research Assistant — design tokens
+   Palette: deep pine background, forest-green surfaces, sage
+   accents, warm paper cream for reading content.
+   Type: Source Serif 4 (display) / IBM Plex Sans (UI) /
+   IBM Plex Mono (identifiers, counts, catalog numbers).
+============================================================ */
+
+:root {
+  --bg: #0D1F19;
+  --surface: #16332A;
+  --surface-raised: #1E4436;
+  --surface-raised-hover: #245240;
+
+  --accent: #4C9A78;
+  --accent-strong: #6FBE97;
+
+  --paper: #F2ECDD;
+  --ink: #202A22;
+
+  --text-primary: #E9EFE9;
+  --text-muted: #9DB3A6;
+  --text-faint: #6C8478;
+
+  --border: #2A4A3D;
+  --border-soft: #21392F;
+
+  --danger: #B5533C;
+
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ============================================================
+   Layout
+============================================================ */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border-soft);
+  background: linear-gradient(180deg, #102420 0%, #0D1F19 100%);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(155deg, var(--accent-strong), var(--accent) 65%);
+  position: relative;
+  flex-shrink: 0;
+}
+.brand-mark::before {
+  content: "";
+  position: absolute;
+  inset: 8px 8px 8px 8px;
+  border-left: 2px solid rgba(13, 31, 25, 0.55);
+  border-bottom: 2px solid rgba(13, 31, 25, 0.55);
+}
+
+.brand-text h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+.brand-text p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.header-status {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-faint);
+}
+
+.app-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 0;
+}
+
+@media (max-width: 860px) {
+  .app-body { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   Library (sidebar)
+============================================================ */
+
+.library {
+  border-right: 1px solid var(--border-soft);
+  padding: var(--space-4);
+  overflow-y: auto;
+}
+
+@media (max-width: 860px) {
+  .library { border-right: none; border-bottom: 1px solid var(--border-soft); }
+}
+
+.library-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.library-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.upload-button {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--bg);
+  background: var(--accent-strong);
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  white-space: nowrap;
+}
+.upload-button:hover { background: #82cba7; }
+
+.library-empty {
+  color: var(--text-faint);
+  font-size: 0.85rem;
+  padding: var(--space-3) 0;
+}
+
+.library-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Index-card styling for each paper — the signature element.
+   Evokes a library catalog card: serif title, monospace call
+   number, dotted rule, and section tags as real metadata. */
+.paper-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  position: relative;
+}
+
+.paper-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.paper-checkbox {
+  margin-top: 3px;
+  accent-color: var(--accent-strong);
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.paper-card-body { min-width: 0; flex: 1; }
+
+.paper-catalog-no {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent-strong);
+  letter-spacing: 0.04em;
+}
+
+.paper-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 2px 0 6px;
+  word-break: break-word;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 6px;
+}
+
+.paper-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.paper-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.section-tag {
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  text-transform: capitalize;
+}
+
+.paper-remove {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.paper-remove:hover {
+  color: var(--danger);
+  text-decoration-color: var(--danger);
+}
+
+/* ============================================================
+   Workspace (main)
+============================================================ */
+
+.workspace {
+  padding: var(--space-4) var(--space-5) var(--space-6);
+  overflow-y: auto;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+}
+
+.tab {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.tab:hover { color: var(--text-primary); background: var(--surface); }
+.tab.active {
+  color: var(--bg);
+  background: var(--accent-strong);
+  font-weight: 600;
+}
+
+.task-panel {
+  max-width: 720px;
+}
+
+.task-view { display: none; }
+.task-view.active { display: block; }
+
+.task-hint {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin: 0 0 var(--space-3);
+  line-height: 1.55;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  margin-bottom: 6px;
+}
+
+.text-input, .select-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  font-size: 0.92rem;
+  resize: vertical;
+}
+.text-input:focus, .select-input:focus {
+  border-color: var(--accent-strong);
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+@media (max-width: 560px) {
+  .compare-grid { grid-template-columns: 1fr; }
+}
+
+.run-button {
+  margin-top: var(--space-4);
+  background: var(--accent-strong);
+  color: var(--bg);
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 11px 26px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.run-button:hover { background: #82cba7; }
+.run-button:active { transform: translateY(1px); }
+.run-button:disabled {
+  background: var(--surface-raised);
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   Status / loading indicators
+   Cycling stage text + animated bar so the person can see
+   the system is actively working, not stalled.
+============================================================ */
+
+.upload-status, .task-status {
+  margin-top: var(--space-3);
+}
+
+.status-bar {
+  width: 100%;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.status-bar-fill {
+  width: 40%;
+  height: 100%;
+  background: var(--accent-strong);
+  border-radius: 2px;
+  animation: statusMove 1.3s ease-in-out infinite;
+}
+@keyframes statusMove {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+#upload-status-text, #task-status-text {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 6px 0 0;
+}
+
+/* ============================================================
+   Result
+============================================================ */
+
+.result-section {
+  margin-top: var(--space-6);
+  max-width: 720px;
+}
+
+.result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.result-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.export-button {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.export-button:hover {
+  border-color: var(--accent-strong);
+  color: var(--text-primary);
+}
+
+.result-card {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+#result-text {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.75;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* ============================================================
+   Error state
+============================================================ */
+
+.inline-error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: var(--space-2);
+}

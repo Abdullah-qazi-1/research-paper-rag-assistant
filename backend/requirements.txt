@@ -1,0 +1,30 @@
+# ---------- Backend Framework ----------
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+pydantic==2.9.2
+python-dotenv==1.0.1
+
+# ---------- PDF Processing ----------
+PyMuPDF==1.24.10
+fpdf2==2.7.9
+
+# ---------- RAG / LangChain ----------
+langchain==0.3.1
+langchain-community==0.3.1
+langchain-groq==0.2.0
+langchain-huggingface==0.1.0
+langchain-chroma==0.1.4
+
+# ---------- Vector Database ----------
+chromadb==0.5.15
+
+# ---------- Embeddings ----------
+sentence-transformers==3.1.1
+
+# ---------- LLM Provider ----------
+groq==0.11.0
+
+# ---------- Utilities ----------
+tiktoken==0.7.0
+numpy==1.26.4
