@@ -6,3 +6,4 @@ backend/data/chroma_db/
 backend/data/uploads/
 node_modules/
 *.pycbackend/data/exports/ 
+setup.py 
